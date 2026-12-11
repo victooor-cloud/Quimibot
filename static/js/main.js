@@ -15,13 +15,13 @@ import { classifyCalculationIntent, classifyThinkingLevel, mapThinkingLevelToGem
 import { detectAutomaticPayload, isPureDirectMathInput, executeAutomaticPayload, buildAutomaticReply } from './modulos/auto-calculator.js';
 import { statusHtml } from './modulos/status.js';
 import { analyze } from './modulos/suggest.js';
-import { streamGemini, getCustomKey, setCustomKey } from './gemini-client.js';
+import { streamGemini } from './modulos/gemini-client.js';
 
 const $ = s => document.querySelector(s);
 const app = $('#app'), home = $('#home'), chatSec = $('#chat'), messages = $('#messages');
 const input = $('#input'), mirror = $('#mirror'), ph = $('#ph');
 const btnSend = $('#btn-send'), btnThink = $('#btn-think'), btnPlus = $('#btn-plus');
-const IMG = new URL('../assets/images/', import.meta.url).href;
+const IMG = './static/assets/images/';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const rnd = (a, b) => a + Math.random() * (b - a);
 
@@ -64,20 +64,6 @@ const state = { chat: null, answered: false, busy: false, thinking: Store.getPre
   }
 })();
 initFx();
-const keySettingsButton = document.getElementById('btn-settings');
-const keySettingsDialog = document.getElementById('key-settings');
-const keySettingsInput = document.getElementById('gemini-api-key');
-if (keySettingsButton && keySettingsDialog) {
-  keySettingsButton.addEventListener('click', () => {
-    keySettingsInput.value = getCustomKey();
-    keySettingsDialog.showModal();
-  });
-  document.getElementById('key-settings-save').addEventListener('click', () => {
-    try { setCustomKey(keySettingsInput.value); keySettingsDialog.close(); toast(keySettingsInput.value.trim() ? 'Chave pessoal salva' : 'Chave pessoal removida'); }
-    catch (error) { toast(error.message); }
-  });
-  document.getElementById('key-settings-close').addEventListener('click', () => keySettingsDialog.close());
-}
 
 /* ------------------------------------------------------------------ toast / clipboard */
 let toastTimer;
@@ -363,22 +349,46 @@ window.addEventListener('quimi:request', async event => {
   };
   row._baseRaw = row._raw || '';
   try {
+    const requestPayload = {
+      text: detail.text,
+      history: detail.history,
+      thinkingLevel: detail.thinkingLevel,
+      geminiModel: detail.geminiModel,
+      jev: detail.jev,
+      calculation: detail.calculation,
+      web: detail.web,
+      userPreferences: detail.userPreferences,
+      chatTitle: pending.chat?.title || null,
+      calculationRoute: detail.calculationRoute,
+      detectedTask: detail.detectedTask,
+      calculationIntent: detail.calculationIntent,
+      thinking: detail.thinking,
+      thinkingRequestedByUser: detail.thinkingRequestedByUser,
+      webRequestedByUser: detail.webRequestedByUser,
+      promptFiles: detail.promptFiles || [],
+      agentInstructions: detail.agentInstructions || []
+    };
     await streamGemini({
-      ...detail,
-      chatTitle: pending.chat?.title || null
-    }, pending, controller,
-    text => { accumulated = text; showText(accumulated); },
-    meta => {
-      if (Array.isArray(meta.attachments) && pending.userMessage) {
+      payload: requestPayload,
+      files: detail.files || [],
+      signal: controller.signal,
+      onMeta: meta => {
+        if (!Array.isArray(meta.attachments) || !pending.userMessage) return;
         for (const uploaded of meta.attachments) {
           const attachment = pending.userMessage.attachments?.[Number(uploaded.index)];
           if (!attachment || !uploaded.uri || !uploaded.mimeType) continue;
           attachment.geminiFile = {
-            uri: uploaded.uri, mimeType: uploaded.mimeType,
-            keyIndex: uploaded.keyIndex, expirationTime: uploaded.expirationTime || null
+            uri: uploaded.uri,
+            mimeType: uploaded.mimeType,
+            keyIndex: uploaded.keyIndex,
+            expirationTime: uploaded.expirationTime || null
           };
         }
         Store.saveChat(pending.chat);
+      },
+      onText: chunk => {
+        accumulated += chunk;
+        showText(accumulated);
       }
     });
     if (!accumulated.trim()) throw new Error('O streaming terminou sem texto nem um motivo informado pelo Gemini. Confira o log do servidor para identificar a resposta vazia.');
@@ -701,7 +711,7 @@ function renderTray() {
   const show = state.pending.length > 0 || state.web;
   tray.hidden = !show;
   box.innerHTML = state.pending.map(trayItem).join('')
-    + (state.web ? `<button class="web-pill fx" type="button" data-web-off="1"><img src="${IMG}globe.png" alt="" class="ic">Web<img src="${IMG}X.png" alt="" class="ic x"></button>` : '')
+    + (state.web ? `<button class="web-pill fx" type="button" data-web-off="1"><img src="${IMG}globe.png" alt="" class="ic">Web<img src="${IMG}x.png" alt="" class="ic x"></button>` : '')
     + (state.pending.length ? `<button id="tray-plus" class="circle-btn t-plus fx" type="button" aria-label="Adicionar mais"><img src="${IMG}plus.png" alt="" class="ic"></button>` : '');
   syncInput();
 }

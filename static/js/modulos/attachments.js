@@ -46,7 +46,7 @@ const badge = a => `<span class="ext">${esc((a.ext || 'arq').toUpperCase())}</sp
 
 /** Item da bandeja acima da barra de digitação. */
 export function trayItem(a) {
-  const x = `<button class="t-x" type="button" data-remove="${a.id}" aria-label="Remover"><img src="../../assets/images/X.png" alt=""></button>`;
+  const x = `<button class="t-x" type="button" data-remove="${a.id}" aria-label="Remover"><img src="./static/assets/images/x.png" alt=""></button>`;
   return a.kind === 'image' && a.thumb
     ? `<div class="t-item img" data-id="${a.id}"><img src="${a.thumb}" alt="${esc(a.name)}">${x}</div>`
     : `<div class="t-item file" data-id="${a.id}">${badge(a)}<span class="fname" title="${esc(a.name)}">${nameHtml(a)}</span>${x}</div>`;

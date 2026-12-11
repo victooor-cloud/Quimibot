@@ -674,15 +674,3 @@ html.desktop-mode .tools {
     padding-right: max(80px, calc((100vw - 1200px) / 2));
   }
 }
-
-/* Configuração opcional da chave Gemini */
-.key-settings { width:min(92vw,440px); border:1px solid rgba(255,255,255,.14); border-radius:20px; padding:0; color:#f7f7fb; background:#17171d; box-shadow:0 24px 80px #0009; }
-.key-settings::backdrop { background:rgba(0,0,0,.68); backdrop-filter:blur(5px); }
-.key-settings-card { display:grid; gap:13px; padding:22px; }
-.key-settings-card h2 { margin:0; font-size:19px; }
-.key-settings-card label { font-size:13px; opacity:.85; }
-.key-settings-card input { width:100%; box-sizing:border-box; border:1px solid #454550; border-radius:11px; padding:13px; color:inherit; background:#22222b; font:inherit; }
-.key-settings-card p { margin:0; color:#aaaab6; font-size:12px; line-height:1.5; }
-.key-settings-actions { display:flex; justify-content:flex-end; gap:9px; }
-.key-settings-actions button { border:1px solid #454550; border-radius:10px; padding:10px 14px; color:inherit; background:#292934; font:inherit; cursor:pointer; }
-.key-settings-actions button:last-child { border-color:transparent; background:#8c68ff; color:white; }

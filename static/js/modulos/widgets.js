@@ -509,7 +509,7 @@ export function renderMiniHtml(arg) {
       <div class="w-title">🧪 Mini laboratório do Kiro</div>
       <div class="w-html-actions">
         <button class="w-html-action w-html-toggle" type="button" disabled>Ver código</button>
-        <button class="w-html-icon w-html-copy" type="button" aria-label="Copiar código" title="Copiar código" disabled><img src="../../assets/images/copy.png" alt=""></button>
+        <button class="w-html-icon w-html-copy" type="button" aria-label="Copiar código" title="Copiar código" disabled><img src="./static/assets/images/copy.png" alt=""></button>
       </div>
     </div>
     <div class="w-html-code-wrap" aria-label="Kiro está escrevendo o código"><div class="w-html-code-label"><span class="w-html-live-dot"></span> Kiro está montando o HTML…</div><pre class="w-html-code"><code></code><span class="w-html-caret" aria-hidden="true"></span></pre></div>

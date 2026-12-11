@@ -220,7 +220,7 @@ export function renderMarkdown(raw, { widgets = true } = {}) {
         out.push(`<div class="widget" data-w="${lang}" data-sub="${escapeHtml(subArg)}" data-arg="${encodeURIComponent(text || subArg)}"></div>`);
       } else {
         const label = lang || 'mono';
-        out.push(`<div class="scriptbox"><div class="sb-head"><span class="sb-lang">${escapeHtml(label)}</span><button class="copy-btn circle-btn fx" type="button" data-copy="code" aria-label="Copiar código"><img src="../../assets/images/copy.png" alt="" class="ic"></button></div><pre><code>${highlight(text, lang)}</code></pre></div>`);
+        out.push(`<div class="scriptbox"><div class="sb-head"><span class="sb-lang">${escapeHtml(label)}</span><button class="copy-btn circle-btn fx" type="button" data-copy="code" aria-label="Copiar código"><img src="./static/assets/images/copy.png" alt="" class="ic"></button></div><pre><code>${highlight(text, lang)}</code></pre></div>`);
       }
       continue;
     }

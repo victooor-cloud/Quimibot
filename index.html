@@ -42,7 +42,6 @@
     </button>
     <div class="brand"><span class="brand-dot"><img src="./static/assets/images/flask-conical.png" alt="" class="ic"></span><span>QuimiBot</span></div>
     <span class="topbar-gap"></span>
-    <button id="btn-settings" class="hist-btn fx" type="button" aria-label="Configurações da API Gemini" title="Configurações"><span aria-hidden="true">⚙</span></button>
   </header>
 
   <main id="stage">
@@ -58,7 +57,7 @@
   <footer class="composer-wrap">
     <div id="edit-bar" hidden>
       <span class="edit-lbl"><img src="./static/assets/images/pencil.png" alt="" class="ic">Editando mensagem</span>
-      <button id="btn-edit-x" class="circle-btn sm fx" type="button" aria-label="Cancelar edição"><img src="./static/assets/images/X.png" alt="" class="ic"></button>
+      <button id="btn-edit-x" class="circle-btn sm fx" type="button" aria-label="Cancelar edição"><img src="./static/assets/images/x.png" alt="" class="ic"></button>
     </div>
     <div id="tray" hidden><div id="tray-scroll" class="tray-scroll"></div></div>
     <div id="suggest-bar" hidden>
@@ -109,18 +108,6 @@
   <input id="file-any" type="file" multiple hidden>
 
   <div id="toast" role="status"></div>
-  <dialog id="key-settings" class="key-settings">
-    <form method="dialog" class="key-settings-card">
-      <h2>Configurações do Gemini</h2>
-      <label for="gemini-api-key">Sua chave API Gemini (opcional)</label>
-      <input id="gemini-api-key" type="password" autocomplete="off" placeholder="Cole sua chave API">
-      <p>Se preenchida, sua chave será usada primeiro e ficará salva somente neste navegador. Caso contrário, o QuimiBot tentará usar a chave padrão configurada no projeto.</p>
-      <div class="key-settings-actions">
-        <button id="key-settings-close" type="button">Fechar</button>
-        <button id="key-settings-save" type="button">Salvar chave</button>
-      </div>
-    </form>
-  </dialog>
 </div>
 <script type="module" src="./static/js/main.js"></script>
 </body>
