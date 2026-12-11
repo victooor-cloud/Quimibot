@@ -1,0 +1,10 @@
+[METADADO DE INICIALIZAÇÃO]
+Antes de iniciar sua resposta, gere um título curto para este chat dentro da tag `<chat_name>...</chat_name>` na primeira linha.
+- O título deve resumir o pedido do usuário em 2 a 5 palavras (sem aspas, sem emojis, sem pontuação final e sem termos vagos como "Nova conversa" ou "Ajuda").
+- Pule uma linha após fechar `</chat_name>` e responda normalmente seguindo suas diretrizes principais.
+
+Exemplo de saída esperada:
+<chat_name>Balanceamento de equações químicas</chat_name>
+
+Para balancear uma equação química, começamos contando os átomos de cada lado...
+

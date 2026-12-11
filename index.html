@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <script>
+    (function () {
+      const ua = navigator.userAgent || '';
+      const mobileUA = /Android|iPhone|iPad|iPod|Mobile|IEMobile|Opera Mini/i.test(ua);
+      const desktopUA = /Windows NT|Macintosh|X11|Linux|CrOS/i.test(ua) && !mobileUA;
+      const desktopMode = desktopUA || (window.innerWidth >= 900 && !mobileUA);
+      const root = document.documentElement;
+      root.classList.toggle('desktop-mode', desktopMode);
+      root.classList.toggle('mobile-mode', !desktopMode);
+      const viewport = document.querySelector('meta[name="viewport"]');
+      if (viewport) {
+        viewport.setAttribute('content', desktopMode
+          ? 'width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover, interactive-widget=resizes-content'
+          : 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content');
+      }
+    })();
+  </script>
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="QuimiBot">
+  <title>QuimiBot · Kiro</title>
+  <link rel="icon" href="./static/assets/favicon.png">
+  <link rel="apple-touch-icon" href="./static/assets/apple-touch-icon.png">
+  <link rel="preload" href="./static/assets/TextFont/Regular.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="./static/assets/TextFont/Black.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="./static/css/style.css">
+</head>
+<body>
+<div id="app">
+  <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <header class="topbar">
+    <button id="btn-history" class="hist-btn fx" type="button" aria-label="Histórico de conversas">
+      <img src="./static/assets/images/chat_history.png" alt="">
+    </button>
+    <div class="brand"><span class="brand-dot"><img src="./static/assets/images/flask-conical.png" alt="" class="ic"></span><span>QuimiBot</span></div>
+    <span class="topbar-gap"></span>
+    <button id="btn-settings" class="hist-btn fx" type="button" aria-label="Configurações da API Gemini" title="Configurações"><span aria-hidden="true">⚙</span></button>
+  </header>
+
+  <main id="stage">
+    <section id="home">
+      <h1 id="greeting"></h1>
+      <div id="suggestions"></div>
+    </section>
+    <section id="chat" hidden>
+      <div id="messages"></div>
+    </section>
+  </main>
+
+  <footer class="composer-wrap">
+    <div id="edit-bar" hidden>
+      <span class="edit-lbl"><img src="./static/assets/images/pencil.png" alt="" class="ic">Editando mensagem</span>
+      <button id="btn-edit-x" class="circle-btn sm fx" type="button" aria-label="Cancelar edição"><img src="./static/assets/images/X.png" alt="" class="ic"></button>
+    </div>
+    <div id="tray" hidden><div id="tray-scroll" class="tray-scroll"></div></div>
+    <div id="suggest-bar" hidden>
+      <div id="sg-row" class="sg-row"></div>
+      <button id="sg-more" class="sg-more fx" type="button" aria-label="Expandir sugestões" aria-expanded="false"><i></i></button>
+    </div>
+    <div class="composer">
+      <button id="btn-plus" class="circle-btn fx" type="button" aria-label="Ferramentas"><img src="./static/assets/images/plus.png" alt="" class="ic"></button>
+      <div class="field">
+        <div id="mirror" class="txt mirror" aria-hidden="true"></div>
+        <textarea id="input" class="txt" rows="1" enterkeyhint="send" autocomplete="off" autocorrect="on" spellcheck="false" aria-label="Mensagem"></textarea>
+        <span id="ph" class="ph">Pergunte ao Kiro</span>
+        <button id="btn-think" class="circle-btn sm fx" type="button" aria-pressed="false" aria-label="Pensar mais"><img src="./static/assets/images/thinking_off.png" alt="" class="think-ic"></button>
+      </div>
+      <button id="btn-send" class="circle-btn send fx" type="button" aria-label="Enviar"><img src="./static/assets/images/send.png" alt="" class="ic"></button>
+    </div>
+  </footer>
+
+  <div id="scrim"></div>
+
+  <aside id="drawer" aria-hidden="true">
+    <div class="drawer-head"><span class="drawer-title">Conversas</span></div>
+    <label class="searchbox"><img src="./static/assets/images/search.png" alt="" class="ic"><input id="hist-search" type="search" placeholder="Buscar" autocomplete="off"></label>
+    <div id="hist-list" class="hist-list"></div>
+    <div class="drawer-foot">
+      <button id="btn-new" class="grad-btn fx" type="button"><img src="./static/assets/images/new_chat.png" alt="" class="ic"><span>Nova Conversa</span></button>
+    </div>
+  </aside>
+
+  <div id="sheet" aria-hidden="true">
+    <div class="sheet-grip"></div>
+    <div class="attach-row">
+      <button id="btn-media" class="attach-btn fx" type="button"><span class="attach-ic"><img src="./static/assets/images/image.png" alt="" class="ic"></span><span>Enviar mídia</span></button>
+      <button id="btn-file" class="attach-btn fx" type="button"><span class="attach-ic"><img src="./static/assets/images/paperclip.png" alt="" class="ic"></span><span>Anexar arquivo</span></button>
+    </div>
+    <div id="web-row" class="web-row fx" role="button" tabindex="0">
+      <span class="attach-ic"><img src="./static/assets/images/globe.png" alt="" class="ic"></span>
+      <span class="web-t"><b>Pesquisar na web</b><small>Informações atuais, com fontes</small></span>
+      <span id="web-switch" class="switch" role="switch" aria-checked="false"><i></i></span>
+    </div>
+    <div class="sheet-sub">Ferramentas</div>
+    <div id="tools" class="tools"></div>
+  </div>
+
+  <div id="menu-scrim"></div>
+  <div id="msgmenu" role="menu"></div>
+  <input id="file-media" type="file" accept="image/*" multiple hidden>
+  <input id="file-any" type="file" multiple hidden>
+
+  <div id="toast" role="status"></div>
+  <dialog id="key-settings" class="key-settings">
+    <form method="dialog" class="key-settings-card">
+      <h2>Configurações do Gemini</h2>
+      <label for="gemini-api-key">Sua chave API Gemini (opcional)</label>
+      <input id="gemini-api-key" type="password" autocomplete="off" placeholder="Cole sua chave API">
+      <p>Se preenchida, sua chave será usada primeiro e ficará salva somente neste navegador. Caso contrário, o QuimiBot tentará usar a chave padrão configurada no projeto.</p>
+      <div class="key-settings-actions">
+        <button id="key-settings-close" type="button">Fechar</button>
+        <button id="key-settings-save" type="button">Salvar chave</button>
+      </div>
+    </form>
+  </dialog>
+</div>
+<script type="module" src="./static/js/main.js"></script>
+</body>
+</html>

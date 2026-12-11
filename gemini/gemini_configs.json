@@ -1,0 +1,159 @@
+{
+  "provider": "google-gemini",
+  "api_keys": ["AQ.Ab8RN6LOXL-BMBY00QGxlVSJbYzAkA9LJWqNGzr4wstwjTgECg",
+"AQ.Ab8RN6KOTma77QWqRvgeOpjuc886snVGkBerEJIoDiO9wSkhWQ"],
+  "model_tiers": {
+    "low": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.1-flash-lite"
+    ],
+    "medium": [
+      "gemini-3.8-flash",
+      "gemini-3.6-flash"
+    ],
+    "high": [
+      "gemini-4-carbon",
+      "gemini-4-hydrogen",
+      "gemini-3.8-flash"
+    ]
+  },
+  "model_capabilities": {
+    "gemini-3.5-flash-lite": {
+      "google_search": true,
+      "thinking_levels": [
+        "minimal",
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "gemini-3.1-flash-lite": {
+      "google_search": true,
+      "thinking_levels": [
+        "minimal",
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "gemini-3.8-flash": {
+      "google_search": true,
+      "thinking_levels": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "gemini-3.6-flash": {
+      "google_search": true,
+      "thinking_levels": [
+        "minimal",
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "gemini-4-carbon": {
+      "google_search": true,
+      "thinking_levels": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "sampling_parameters": false
+    },
+    "gemini-4-hydrogen": {
+      "google_search": true,
+      "thinking_levels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "sampling_parameters": false
+    }
+  },
+  "generation": {
+    "low": {
+      "temperature": 1.0,
+      "topP": 0.95,
+      "maxOutputTokens": 8192,
+      "thinkingConfig": {
+        "thinkingLevel": "MINIMAL"
+      }
+    },
+    "medium": {
+      "temperature": 1.0,
+      "topP": 0.95,
+      "maxOutputTokens": 16384,
+      "thinkingConfig": {
+        "thinkingLevel": "MEDIUM"
+      }
+    },
+    "high": {
+      "temperature": 1.0,
+      "topP": 0.95,
+      "maxOutputTokens": 32768,
+      "thinkingConfig": {
+        "thinkingLevel": "HIGH"
+      }
+    }
+  },
+  "safety_settings": [
+    {
+      "category": "HARM_CATEGORY_HARASSMENT",
+      "threshold": "BLOCK_MEDIUM_AND_ABOVE"
+    },
+    {
+      "category": "HARM_CATEGORY_HATE_SPEECH",
+      "threshold": "BLOCK_MEDIUM_AND_ABOVE"
+    },
+    {
+      "category": "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+      "threshold": "BLOCK_MEDIUM_AND_ABOVE"
+    },
+    {
+      "category": "HARM_CATEGORY_DANGEROUS_CONTENT",
+      "threshold": "BLOCK_MEDIUM_AND_ABOVE"
+    }
+  ],
+  "routing": {
+    "max_attempts": 8,
+    "rotate_key_and_model": true,
+    "spike_window_seconds": 10,
+    "retry_backoff_seconds": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "system_prompt_files": [
+    "System Prompt/kiro_core.txt"
+  ],
+  "first_response_prompt_file": "System Prompt/first_response_chat_name.txt",
+  "request_timeout_seconds": 90,
+  "prompt_routes": [
+    {
+      "when": {
+        "calculation_route": "calculate_then_ai"
+      },
+      "files": [],
+      "agent_instructions": []
+    },
+    {
+      "when": {
+        "thinking_level": "advanced"
+      },
+      "files": [],
+      "agent_instructions": []
+    },
+    {
+      "when": {
+        "web": true
+      },
+      "files": [],
+      "agent_instructions": []
+    }
+  ]
+}
