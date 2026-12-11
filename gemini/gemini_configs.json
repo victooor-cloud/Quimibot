@@ -1,7 +1,7 @@
 {
   "provider": "google-gemini",
-  "api_keys": ["AQ.Ab8RN6LOXL-BMBY00QGxlVSJbYzAkA9LJWqNGzr4wstwjTgECg",
-"AQ.Ab8RN6KOTma77QWqRvgeOpjuc886snVGkBerEJIoDiO9wSkhWQ"],
+  "api_keys": ["AQ.Ab8RN6IfIYZWqkS5FxDGQr9f0oHMxueXBO-U4K20N71Ta0SKFg",
+"AQ.AQ.Ab8RN6KIRUWoMrSAi28Ditj_jYdy8XR8KbqiuHby4gV5fV7lrg"],
   "model_tiers": {
     "low": [
       "gemini-3.5-flash-lite",
